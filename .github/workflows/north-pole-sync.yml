@@ -1,0 +1,76 @@
+name: North Pole private status sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/north-pole-sync.yml'
+permissions:
+  contents: write
+concurrency:
+  group: north-pole-private-status
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish sanitized status
+        env:
+          ZEN_STATUS_TOKEN: ${{ secrets.ZEN_STATUS_TOKEN }}
+          ZEN_REPOSITORY: Punith-Singh/ZenShield
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          const token=process.env.ZEN_STATUS_TOKEN;
+          const writer=process.env.GITHUB_TOKEN;
+          const repo=process.env.ZEN_REPOSITORY;
+          const endpoint='https://api.github.com';
+          const destination='/repos/Punith-Singh/mywebsite/contents/north-pole-live.json';
+          const branch='north-pole-status';
+          async function api(path,auth,options={}){
+           const response=await fetch(endpoint+path,{...options,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+auth,...options.headers},signal:AbortSignal.timeout(20000)});
+           if(!response.ok){const e=new Error('GitHub API HTTP '+response.status);e.code=response.status;throw e}
+           return response.json();
+          }
+          function pullState(pr){
+           if(!pr)return 'not-found';
+           if(pr.merged_at)return pr.base?.ref==='main'?'merged-main':'merged-branch';
+           return pr.state==='open'?'open':'closed';
+          }
+          async function collect(){
+           const base='/repos/'+repo;
+           const all=[];
+           for(let page=1;page<=10;page++){
+            const batch=await api(base+'/pulls?state=all&sort=updated&direction=desc&per_page=100&page='+page,token);
+            all.push(...batch);
+            if(batch.length<100)break;
+            if(page===10)throw new Error('PR history exceeds safe query budget');
+           }
+           const head=await api(base+'/commits/main',token);
+           const runs=await api(base+'/actions/runs?branch=main&head_sha='+encodeURIComponent(head.sha)+'&per_page=100',token);
+           const latest=new Map();
+           for(const run of runs.workflow_runs??[]){const key=run.workflow_id??run.name;const old=latest.get(key);if(!old||Date.parse(run.created_at)>Date.parse(old.created_at)||run.id>old.id&&run.created_at===old.created_at)latest.set(key,run)}
+           const list=[...latest.values()];
+           const ci=!list.length?'no-runs':list.some(x=>['failure','timed_out','action_required','startup_failure'].includes(x.conclusion))?'failure':list.some(x=>x.status!=='completed')?'running':list.every(x=>['success','skipped','neutral'].includes(x.conclusion))&&list.some(x=>x.conclusion==='success')?'success':'review';
+           const match=re=>pullState(all.find(pr=>re.test(pr.title??'')));
+           return {status:'ok',open:all.filter(x=>x.state==='open').length,merged:all.filter(x=>x.merged_at).length,ci,items:{ZP01:match(/in.app update|update retries/i),ZP02:match(/refresh home|refresh.*screen time|1\.0\.12/i),ZP03:match(/add feedback|send feedback/i)}};
+          }
+          async function main(){
+           let old=null,sha=null;
+           try{const current=await api(destination+'?ref='+branch,writer);sha=current.sha;old=JSON.parse(Buffer.from(current.content,'base64').toString('utf8'))}catch(e){if(e.code!==404)throw e}
+           let zen;
+           if(!token)zen={status:'setup-required'};
+           else {try{zen=await collect()}catch(e){console.error('Private status collection failed; no private source data emitted.');if(old?.zen?.status==='ok')zen={...old.zen,status:'stale'};else if(old?.zen?.status==='stale')zen=old.zen;else zen={status:'unavailable'};}}
+           const now=new Date().toISOString();
+           const heartbeat=Date.now()-Date.parse(old?.checkedAt??'')>=3600000;
+           if(old&&JSON.stringify(old.zen)===JSON.stringify(zen)&&!heartbeat){console.log('No status change; retaining current heartbeat.');return}
+           const payload={version:1,checkedAt:now,zen,lastSuccessfulAt:zen.status==='ok'?now:old?.lastSuccessfulAt??null};
+           const body={message:'Refresh sanitized North Pole status',content:Buffer.from(JSON.stringify(payload,null,2)+'\n').toString('base64'),branch,...(sha?{sha}:{})};
+           await api(destination,writer,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+           console.log('Published aggregate status only.');
+          }
+          await main().catch(e=>{console.error('Status publication failed.');process.exitCode=1});
+          JS
