@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-15T05:47:18.660Z",
+  "checkedAt": "2026-12-15T05:52:18.231Z",
   "zen": {
     "status": "ok",
     "open": 3,
@@ -12,5 +12,526 @@
       "ZP03": "open"
     }
   },
-  "lastSuccessfulAt": "2026-12-15T05:47:18.660Z"
+  "awk": {
+    "status": "ok",
+    "sha": "081e013dfff58508241628d4ce0dc9da39442210",
+    "ci": "success",
+    "prs": [
+      {
+        "number": 57,
+        "title": "Prevent formatting regressions and optimize dashboard performance",
+        "state": "closed",
+        "merged_at": "2026-12-12T04:19:37Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 56,
+        "title": "Introduce Android string resources and improve accessibility",
+        "state": "closed",
+        "merged_at": "2026-12-10T16:53:13Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 55,
+        "title": "Polish production UI across dues, friends and split flows",
+        "state": "closed",
+        "merged_at": "2026-12-10T16:31:52Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 54,
+        "title": "Prevent duplicate form submissions and preserve unsaved drafts",
+        "state": "closed",
+        "merged_at": "2026-12-10T16:06:27Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 52,
+        "title": "Recover failed saves and establish Room schema baseline",
+        "state": "closed",
+        "merged_at": "2026-12-09T16:27:32Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 51,
+        "title": "Refine Home balance card visual hierarchy",
+        "state": "closed",
+        "merged_at": "2026-12-09T16:21:00Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 53,
+        "title": "Type-safe navigation, process-death recovery and sanitized exception handling",
+        "state": "closed",
+        "merged_at": "2026-12-09T16:19:46Z",
+        "base": {
+          "ref": "storage-recovery-schema-baseline"
+        }
+      },
+      {
+        "number": 50,
+        "title": "Production polish: accurate balance motion, faster tab creation and guided split",
+        "state": "closed",
+        "merged_at": "2026-12-07T16:24:52Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 49,
+        "title": "Redesign New Tab into a focused production payment form",
+        "state": "closed",
+        "merged_at": "2026-12-07T16:08:20Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 48,
+        "title": "Redesign Settings and compact floating bottom navigation",
+        "state": "closed",
+        "merged_at": "2026-12-07T15:21:59Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 47,
+        "title": "Repair quality gates and strengthen domain and backup reliability",
+        "state": "closed",
+        "merged_at": "2026-12-07T14:47:59Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 46,
+        "title": "Code quality gates, typed accessors and backup reliability",
+        "state": "closed",
+        "merged_at": "2026-12-07T11:23:54Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 45,
+        "title": "Phase 2: Room storage and exact monetary persistence",
+        "state": "closed",
+        "merged_at": "2026-12-07T08:41:19Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 44,
+        "title": "Complete storage IO and lifecycle state; add recovery regression tests",
+        "state": "closed",
+        "merged_at": "2026-12-07T08:32:24Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 43,
+        "title": "Phase 1: lifecycle dues state and asynchronous persistence",
+        "state": "closed",
+        "merged_at": "2026-12-07T07:54:20Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 42,
+        "title": "Stability fixes: theme, edge-to-edge, recovery and saved state",
+        "state": "closed",
+        "merged_at": "2026-12-07T07:46:42Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 41,
+        "title": "Premium onboarding — replace cartoon animation with product-led motion",
+        "state": "closed",
+        "merged_at": "2026-12-06T13:40:18Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 40,
+        "title": "Configurable payment reminders and account-free local storage",
+        "state": "closed",
+        "merged_at": "2026-12-06T13:27:42Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 39,
+        "title": "Premium violet UI redesign — Dues, Friends, Settings and navigation",
+        "state": "closed",
+        "merged_at": "2026-12-06T13:06:27Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 38,
+        "title": "Apply flatter UI redesign while keeping floating navigation",
+        "state": "closed",
+        "merged_at": "2026-12-04T10:28:51Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 37,
+        "title": "Polish dues and shared UI",
+        "state": "closed",
+        "merged_at": "2026-11-26T03:18:46Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 36,
+        "title": "Restore the original violet app theme",
+        "state": "closed",
+        "merged_at": "2026-11-24T15:59:07Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 35,
+        "title": "Match the floating navigation reference",
+        "state": "closed",
+        "merged_at": "2026-11-24T15:47:32Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 34,
+        "title": "Add floating glass-style bottom navigation",
+        "state": "closed",
+        "merged_at": "2026-11-24T15:33:39Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 33,
+        "title": "Refresh the app theme and navigation",
+        "state": "closed",
+        "merged_at": "2026-11-24T15:11:24Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 32,
+        "title": "Record checksum for test APK builds",
+        "state": "closed",
+        "merged_at": "2026-11-24T14:29:26Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 31,
+        "title": "Add scoped encrypted Android backup",
+        "state": "closed",
+        "merged_at": "2026-11-24T14:23:57Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 30,
+        "title": "Add opt-in follow-ups and quiet hours",
+        "state": "closed",
+        "merged_at": "2026-11-24T13:31:37Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 29,
+        "title": "Share per-friend PDF statements",
+        "state": "closed",
+        "merged_at": "2026-11-24T13:25:56Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 28,
+        "title": "Share per-friend PDF statements",
+        "state": "closed",
+        "merged_at": null,
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 27,
+        "title": "Add a home-screen balance widget",
+        "state": "closed",
+        "merged_at": "2026-11-24T13:19:29Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 26,
+        "title": "Show a UPI receive QR in Settings",
+        "state": "closed",
+        "merged_at": "2026-11-24T13:10:25Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 25,
+        "title": "Add safe undo for tab actions",
+        "state": "closed",
+        "merged_at": "2026-11-24T13:04:43Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 24,
+        "title": "Simplify app navigation around dues and friends",
+        "state": "closed",
+        "merged_at": "2026-11-24T12:54:41Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 23,
+        "title": "Revamp the Settings screen",
+        "state": "closed",
+        "merged_at": "2026-11-24T12:46:05Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 22,
+        "title": "Generate shareable debug APK",
+        "state": "closed",
+        "merged_at": "2026-11-24T08:33:58Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 21,
+        "title": "Clean up Home and fix due display and input issues",
+        "state": "closed",
+        "merged_at": "2026-11-24T08:15:46Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 20,
+        "title": "Celebrate completed settlements",
+        "state": "closed",
+        "merged_at": "2026-11-23T02:32:56Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 19,
+        "title": "Fix split navigation, contacts and payer direction",
+        "state": "closed",
+        "merged_at": "2026-11-22T14:25:56Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 18,
+        "title": "Link split tabs and support flexible shares",
+        "state": "closed",
+        "merged_at": "2026-11-22T14:10:04Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 17,
+        "title": "Offset opposing friend tabs and highlight upcoming dues",
+        "state": "closed",
+        "merged_at": "2026-11-22T13:59:12Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 16,
+        "title": "Connect split tabs and normalize phone numbers",
+        "state": "closed",
+        "merged_at": "2026-11-22T13:52:17Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 15,
+        "title": "Show net balances per friend",
+        "state": "closed",
+        "merged_at": "2026-11-22T13:37:34Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 14,
+        "title": "Add launcher and reminder icons",
+        "state": "closed",
+        "merged_at": "2026-11-22T13:31:43Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 13,
+        "title": "Add review actions to single-tab reminders",
+        "state": "closed",
+        "merged_at": "2026-11-22T13:25:47Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 12,
+        "title": "Add quick add and monthly recurring tabs",
+        "state": "closed",
+        "merged_at": "2026-11-22T13:19:40Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 11,
+        "title": "Add reminder history and align the Gradle wrapper",
+        "state": "closed",
+        "merged_at": "2026-11-22T13:05:32Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 10,
+        "title": "Add split expenses and grouped WhatsApp reminders",
+        "state": "closed",
+        "merged_at": "2026-11-22T03:59:51Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 9,
+        "title": "Improve debt tracking, contacts and reminders",
+        "state": "closed",
+        "merged_at": "2026-11-22T03:50:50Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 8,
+        "title": "Add contact picker to dues",
+        "state": "closed",
+        "merged_at": "2026-11-22T03:50:51Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 7,
+        "title": "Add due search, grouping and overdue visibility",
+        "state": "closed",
+        "merged_at": "2026-11-22T03:32:38Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 6,
+        "title": "Align phones with hands in animated onboarding",
+        "state": "closed",
+        "merged_at": "2026-11-21T15:04:09Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 5,
+        "title": "Keep onboarding controls visible on smaller screens",
+        "state": "closed",
+        "merged_at": "2026-11-21T14:57:29Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 4,
+        "title": "Use the illustrated café scene for onboarding",
+        "state": "closed",
+        "merged_at": "2026-11-21T14:51:40Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 3,
+        "title": "Redesign the onboarding friends",
+        "state": "closed",
+        "merged_at": "2026-11-21T14:28:30Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 2,
+        "title": "Refine onboarding character expressions",
+        "state": "closed",
+        "merged_at": "2026-11-21T12:19:37Z",
+        "base": {
+          "ref": "main"
+        }
+      },
+      {
+        "number": 1,
+        "title": "Prepare Firebase email and Google sign-in",
+        "state": "closed",
+        "merged_at": "2026-11-20T17:57:20Z",
+        "base": {
+          "ref": "main"
+        }
+      }
+    ]
+  },
+  "lastSuccessfulAt": "2026-12-15T05:52:18.231Z",
+  "awkLastSuccessfulAt": "2026-12-15T05:52:18.231Z"
 }
