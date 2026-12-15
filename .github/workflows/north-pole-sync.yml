@@ -32,7 +32,7 @@ jobs:
           const branch='north-pole-status';
           async function api(path,auth,options={}){
            const response=await fetch(endpoint+path,{...options,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+auth,...options.headers},signal:AbortSignal.timeout(20000)});
-           if(!response.ok){const e=new Error('GitHub API HTTP '+response.status);e.code=response.status;throw e}
+           if(!response.ok){const e=new Error('GitHub API HTTP '+response.status);e.code=response.status;e.stage=path.includes('/pulls?')?'pull-requests':path.includes('/commits/main')?'main-commit':path.includes('/actions/runs?')?'actions-runs':'status-file';throw e}
            return response.json();
           }
           function pullState(pr){
@@ -63,9 +63,9 @@ jobs:
            try{const current=await api(destination+'?ref='+branch,writer);sha=current.sha;old=JSON.parse(Buffer.from(current.content,'base64').toString('utf8'))}catch(e){if(e.code!==404)throw e}
            let zen;
            if(!token)zen={status:'setup-required'};
-           else {try{zen=await collect()}catch(e){console.error('Private status collection failed; no private source data emitted.');if(old?.zen?.status==='ok')zen={...old.zen,status:'stale'};else if(old?.zen?.status==='stale')zen=old.zen;else zen={status:'unavailable'};}}
+           else {try{zen=await collect()}catch(e){console.error('Private status collection failed: '+(e.stage??'collection')+' / '+(Number.isInteger(e.code)?'HTTP '+e.code:e.name==='TimeoutError'?'timeout':'unexpected error')+'. No private source data emitted.');if(old?.zen?.status==='ok')zen={...old.zen,status:'stale'};else if(old?.zen?.status==='stale')zen=old.zen;else zen={status:'unavailable'};}}
            const now=new Date().toISOString();
-           const heartbeat=Date.now()-Date.parse(old?.checkedAt??'')>=3600000;
+           const lastCheck=Date.parse(old?.checkedAt??'');const heartbeat=!Number.isFinite(lastCheck)||Date.now()-lastCheck>=3600000;
            if(old&&JSON.stringify(old.zen)===JSON.stringify(zen)&&!heartbeat){console.log('No status change; retaining current heartbeat.');return}
            const payload={version:1,checkedAt:now,zen,lastSuccessfulAt:zen.status==='ok'?now:old?.lastSuccessfulAt??null};
            const body={message:'Refresh sanitized North Pole status',content:Buffer.from(JSON.stringify(payload,null,2)+'\n').toString('base64'),branch,...(sha?{sha}:{})};
