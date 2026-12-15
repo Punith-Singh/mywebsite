@@ -31,7 +31,7 @@ jobs:
           const destination='/repos/Punith-Singh/mywebsite/contents/north-pole-live.json';
           const branch='north-pole-status';
           async function api(path,auth,options={}){
-           const response=await fetch(endpoint+path,{...options,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+auth,...options.headers},signal:AbortSignal.timeout(20000)});
+           const response=await fetch(endpoint+path,{...options,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(auth?{Authorization:'Bearer '+auth}:{}),...options.headers},signal:AbortSignal.timeout(20000)});
            if(!response.ok){const e=new Error('GitHub API HTTP '+response.status);e.code=response.status;e.stage=path.includes('/pulls?')?'pull-requests':path.includes('/commits/main')?'main-commit':path.includes('/actions/runs?')?'actions-runs':'status-file';throw e}
            return response.json();
           }
@@ -40,23 +40,39 @@ jobs:
            if(pr.merged_at)return pr.base?.ref==='main'?'merged-main':'merged-branch';
            return pr.state==='open'?'open':'closed';
           }
-          async function collect(){
-           const base='/repos/'+repo;
+          async function collectRepository(repository,auth,limit){
+           const base='/repos/'+repository;
            const all=[];
-           for(let page=1;page<=10;page++){
-            const batch=await api(base+'/pulls?state=all&sort=updated&direction=desc&per_page=100&page='+page,token);
+           for(let page=1;page<=limit;page++){
+            const batch=await api(base+'/pulls?state=all&sort=updated&direction=desc&per_page=100&page='+page,auth);
             all.push(...batch);
             if(batch.length<100)break;
-            if(page===10)throw new Error('PR history exceeds safe query budget');
+            if(page===limit&&limit>1)throw new Error('PR history exceeds safe query budget');
            }
-           const head=await api(base+'/commits/main',token);
-           const runs=await api(base+'/actions/runs?branch=main&head_sha='+encodeURIComponent(head.sha)+'&per_page=100',token);
+           const head=await api(base+'/commits/main',auth);
+           const runs=await api(base+'/actions/runs?branch=main&head_sha='+encodeURIComponent(head.sha)+'&per_page=100',auth);
            const latest=new Map();
            for(const run of runs.workflow_runs??[]){const key=run.workflow_id??run.name;const old=latest.get(key);if(!old||Date.parse(run.created_at)>Date.parse(old.created_at)||run.id>old.id&&run.created_at===old.created_at)latest.set(key,run)}
            const list=[...latest.values()];
            const ci=!list.length?'no-runs':list.some(x=>['failure','timed_out','action_required','startup_failure'].includes(x.conclusion))?'failure':list.some(x=>x.status!=='completed')?'running':list.every(x=>['success','skipped','neutral'].includes(x.conclusion))&&list.some(x=>x.conclusion==='success')?'success':'review';
+           return {all,head,ci};
+          }
+          async function collect(){
+           const {all,ci}=await collectRepository(repo,token,10);
            const match=re=>pullState(all.find(pr=>re.test(pr.title??'')));
            return {status:'ok',open:all.filter(x=>x.state==='open').length,merged:all.filter(x=>x.merged_at).length,ci,items:{ZP01:match(/in.app update|update retries/i),ZP02:match(/refresh home|refresh.*screen time|1\.0\.12/i),ZP03:match(/add feedback|send feedback/i)}};
+          }
+          async function collectAwk(){
+           // Public repository: prefer authenticated server-side requests.
+           const credentials=[...new Set([writer,token].filter(Boolean)),null];
+           let error;
+           for(const auth of credentials){
+            try{
+             const {all,head,ci}=await collectRepository('Punith-Singh/awkward-free',auth,1);
+             return {status:'ok',sha:head.sha,ci,prs:all.map(p=>({number:p.number,title:String(p.title??''),state:p.state,merged_at:p.merged_at??null,base:{ref:p.base?.ref??null}}))};
+            }catch(e){error=e;if(![401,403,404,429].includes(e.code))break;}
+           }
+           throw error;
           }
           async function main(){
            let old=null,sha=null;
@@ -64,10 +80,12 @@ jobs:
            let zen;
            if(!token)zen={status:'setup-required'};
            else {try{zen=await collect()}catch(e){console.error('Private status collection failed: '+(e.stage??'collection')+' / '+(Number.isInteger(e.code)?'HTTP '+e.code:e.name==='TimeoutError'?'timeout':'unexpected error')+'. No private source data emitted.');if(old?.zen?.status==='ok')zen={...old.zen,status:'stale'};else if(old?.zen?.status==='stale')zen=old.zen;else zen={status:'unavailable'};}}
+           let awk;
+           try{awk=await collectAwk()}catch(e){console.error('Public status collection failed: '+(e?.stage??'collection')+' / '+(Number.isInteger(e?.code)?'HTTP '+e.code:'request error'));awk=old?.awk?.prs?{...old.awk,status:'stale'}:{status:'unavailable'};}
            const now=new Date().toISOString();
-           const lastCheck=Date.parse(old?.checkedAt??'');const heartbeat=!Number.isFinite(lastCheck)||Date.now()-lastCheck>=3600000;
-           if(old&&JSON.stringify(old.zen)===JSON.stringify(zen)&&!heartbeat){console.log('No status change; retaining current heartbeat.');return}
-           const payload={version:1,checkedAt:now,zen,lastSuccessfulAt:zen.status==='ok'?now:old?.lastSuccessfulAt??null};
+           const lastCheck=Date.parse(old?.checkedAt??'');const heartbeat=!Number.isFinite(lastCheck)||Date.now()-lastCheck>=900000;
+           if(old&&JSON.stringify(old.zen)===JSON.stringify(zen)&&JSON.stringify(old.awk)===JSON.stringify(awk)&&!heartbeat){console.log('No status change; retaining current heartbeat.');return}
+           const payload={version:1,checkedAt:now,zen,awk,lastSuccessfulAt:zen.status==='ok'?now:old?.lastSuccessfulAt??null,awkLastSuccessfulAt:awk.status==='ok'?now:old?.awkLastSuccessfulAt??null};
            const body={message:'Refresh sanitized North Pole status',content:Buffer.from(JSON.stringify(payload,null,2)+'\n').toString('base64'),branch,...(sha?{sha}:{})};
            await api(destination,writer,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
            console.log('Published aggregate status only.');
