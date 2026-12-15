@@ -1,8 +1,16 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-15T05:40:22.270Z",
+  "checkedAt": "2026-12-15T05:47:18.660Z",
   "zen": {
-    "status": "unavailable"
+    "status": "ok",
+    "open": 3,
+    "merged": 15,
+    "ci": "success",
+    "items": {
+      "ZP01": "open",
+      "ZP02": "open",
+      "ZP03": "open"
+    }
   },
-  "lastSuccessfulAt": null
+  "lastSuccessfulAt": "2026-12-15T05:47:18.660Z"
 }
