@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T13:44:23.342Z",
+  "checkedAt": "2026-12-16T13:45:00.731Z",
   "zen": {
     "status": "ok",
     "open": 4,
@@ -20,7 +20,7 @@
   "awk": {
     "status": "ok",
     "sha": "90ec8d743371e3a231166d889bf23eee3efc2c5b",
-    "ci": "running",
+    "ci": "failure",
     "prs": [
       {
         "number": 60,
@@ -564,6 +564,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-16T13:44:23.342Z",
-  "awkLastSuccessfulAt": "2026-12-16T13:44:23.342Z"
+  "lastSuccessfulAt": "2026-12-16T13:45:00.731Z",
+  "awkLastSuccessfulAt": "2026-12-16T13:45:00.731Z"
 }
