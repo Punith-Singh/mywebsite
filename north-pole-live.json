@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T05:51:22.024Z",
+  "checkedAt": "2026-12-16T10:37:24.423Z",
   "zen": {
     "status": "ok",
-    "open": 3,
+    "open": 4,
     "merged": 15,
     "ci": "success",
     "items": {
@@ -14,9 +14,18 @@
   },
   "awk": {
     "status": "ok",
-    "sha": "081e013dfff58508241628d4ce0dc9da39442210",
-    "ci": "success",
+    "sha": "e727f787f24284bcedc572fb0f07762e5a8f727c",
+    "ci": "running",
     "prs": [
+      {
+        "number": 58,
+        "title": "Simplify New tab and improve search across Dues and Friends",
+        "state": "closed",
+        "merged_at": "2026-12-16T10:36:11Z",
+        "base": {
+          "ref": "main"
+        }
+      },
       {
         "number": 57,
         "title": "Prevent formatting regressions and optimize dashboard performance",
@@ -532,6 +541,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-16T05:51:22.024Z",
-  "awkLastSuccessfulAt": "2026-12-16T05:51:22.024Z"
+  "lastSuccessfulAt": "2026-12-16T10:37:24.423Z",
+  "awkLastSuccessfulAt": "2026-12-16T10:37:24.423Z"
 }
