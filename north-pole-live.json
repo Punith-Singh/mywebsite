@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T11:10:16.787Z",
+  "checkedAt": "2026-12-16T13:44:23.342Z",
   "zen": {
     "status": "ok",
     "open": 4,
@@ -19,9 +19,18 @@
   },
   "awk": {
     "status": "ok",
-    "sha": "66dad7d5b9822848fc8c6b27505754b510e89c03",
-    "ci": "success",
+    "sha": "90ec8d743371e3a231166d889bf23eee3efc2c5b",
+    "ci": "running",
     "prs": [
+      {
+        "number": 60,
+        "title": "Prepare Android 16 closed testing release 1.0.1",
+        "state": "closed",
+        "merged_at": "2026-12-16T13:43:27Z",
+        "base": {
+          "ref": "main"
+        }
+      },
       {
         "number": 59,
         "title": "Add responsive motion across tabs, splits, payments and reminders",
@@ -555,6 +564,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-16T11:10:16.787Z",
-  "awkLastSuccessfulAt": "2026-12-16T11:10:16.787Z"
+  "lastSuccessfulAt": "2026-12-16T13:44:23.342Z",
+  "awkLastSuccessfulAt": "2026-12-16T13:44:23.342Z"
 }
