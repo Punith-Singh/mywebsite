@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T10:37:24.423Z",
+  "checkedAt": "2026-12-16T10:48:28.726Z",
   "zen": {
     "status": "ok",
     "open": 4,
     "merged": 15,
-    "ci": "success",
+    "ci": "running",
     "items": {
       "ZP01": "open",
       "ZP02": "open",
@@ -14,9 +14,18 @@
   },
   "awk": {
     "status": "ok",
-    "sha": "e727f787f24284bcedc572fb0f07762e5a8f727c",
+    "sha": "045143127d09e6b6120f00bc2c7dc7049e6c8f4c",
     "ci": "running",
     "prs": [
+      {
+        "number": 59,
+        "title": "Add responsive motion across tabs, splits, payments and reminders",
+        "state": "open",
+        "merged_at": null,
+        "base": {
+          "ref": "main"
+        }
+      },
       {
         "number": 58,
         "title": "Simplify New tab and improve search across Dues and Friends",
@@ -541,6 +550,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-16T10:37:24.423Z",
-  "awkLastSuccessfulAt": "2026-12-16T10:37:24.423Z"
+  "lastSuccessfulAt": "2026-12-16T10:48:28.726Z",
+  "awkLastSuccessfulAt": "2026-12-16T10:48:28.726Z"
 }
