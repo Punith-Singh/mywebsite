@@ -83,8 +83,8 @@ jobs:
            let awk;
            try{awk=await collectAwk()}catch(e){console.error('Public status collection failed: '+(e?.stage??'collection')+' / '+(Number.isInteger(e?.code)?'HTTP '+e.code:'request error'));awk=old?.awk?.prs?{...old.awk,status:'stale'}:{status:'unavailable'};}
            const now=new Date().toISOString();
-           const lastCheck=Date.parse(old?.checkedAt??'');const heartbeat=!Number.isFinite(lastCheck)||Date.now()-lastCheck>=900000;
-           if(old&&JSON.stringify(old.zen)===JSON.stringify(zen)&&JSON.stringify(old.awk)===JSON.stringify(awk)&&!heartbeat){console.log('No status change; retaining current heartbeat.');return}
+           const lastCheck=Date.parse(old?.checkedAt??'');const heartbeat=process.env.GITHUB_EVENT_NAME==='workflow_dispatch'||!Number.isFinite(lastCheck)||Date.now()-lastCheck>=300000;
+           if(old&&JSON.stringify(old.zen)===JSON.stringify(zen)&&JSON.stringify(old.awk)===JSON.stringify(awk)&&!heartbeat){console.log('No status change; retaining recent heartbeat.');return}
            const payload={version:1,checkedAt:now,zen,awk,lastSuccessfulAt:zen.status==='ok'?now:old?.lastSuccessfulAt??null,awkLastSuccessfulAt:awk.status==='ok'?now:old?.awkLastSuccessfulAt??null};
            const body={message:'Refresh sanitized North Pole status',content:Buffer.from(JSON.stringify(payload,null,2)+'\n').toString('base64'),branch,...(sha?{sha}:{})};
            await api(destination,writer,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
