@@ -52,7 +52,7 @@ jobs:
            const head=await api(base+'/commits/main',auth);
            const runs=await api(base+'/actions/runs?branch=main&head_sha='+encodeURIComponent(head.sha)+'&per_page=100',auth);
            const latest=new Map();
-           for(const run of runs.workflow_runs??[]){const key=run.workflow_id??run.name;const old=latest.get(key);if(!old||Date.parse(run.created_at)>Date.parse(old.created_at)||run.id>old.id&&run.created_at===old.created_at)latest.set(key,run)}
+           for(const run of runs.workflow_runs??[]){if(run.name==='North Pole dashboard relay'||String(run.path??'').split('@')[0].endsWith('/north-pole-relay.yml'))continue;const key=run.workflow_id??run.name;const old=latest.get(key);if(!old||Date.parse(run.created_at)>Date.parse(old.created_at)||run.id>old.id&&run.created_at===old.created_at)latest.set(key,run)}
            const list=[...latest.values()];
            const ci=!list.length?'no-runs':list.some(x=>['failure','timed_out','action_required','startup_failure'].includes(x.conclusion))?'failure':list.some(x=>x.status!=='completed')?'running':list.every(x=>['success','skipped','neutral'].includes(x.conclusion))&&list.some(x=>x.conclusion==='success')?'success':'review';
            return {all,head,ci};
