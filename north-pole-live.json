@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T10:48:28.726Z",
+  "checkedAt": "2026-12-16T11:06:06.237Z",
   "zen": {
     "status": "ok",
     "open": 4,
     "merged": 15,
-    "ci": "running",
+    "ci": "success",
     "items": {
       "ZP01": "open",
       "ZP02": "open",
@@ -14,14 +14,14 @@
   },
   "awk": {
     "status": "ok",
-    "sha": "045143127d09e6b6120f00bc2c7dc7049e6c8f4c",
-    "ci": "running",
+    "sha": "66dad7d5b9822848fc8c6b27505754b510e89c03",
+    "ci": "success",
     "prs": [
       {
         "number": 59,
         "title": "Add responsive motion across tabs, splits, payments and reminders",
-        "state": "open",
-        "merged_at": null,
+        "state": "closed",
+        "merged_at": "2026-12-16T10:53:36Z",
         "base": {
           "ref": "main"
         }
@@ -550,6 +550,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-16T10:48:28.726Z",
-  "awkLastSuccessfulAt": "2026-12-16T10:48:28.726Z"
+  "lastSuccessfulAt": "2026-12-16T11:06:06.237Z",
+  "awkLastSuccessfulAt": "2026-12-16T11:06:06.237Z"
 }
