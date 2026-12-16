@@ -58,9 +58,25 @@ jobs:
            return {all,head,ci};
           }
           async function collect(){
-           const {all,ci}=await collectRepository(repo,token,10);
-           const match=re=>pullState(all.find(pr=>re.test(pr.title??'')));
-           return {status:'ok',open:all.filter(x=>x.state==='open').length,merged:all.filter(x=>x.merged_at).length,ci,items:{ZP01:match(/in.app update|update retries/i),ZP02:match(/refresh home|refresh.*screen time|1\.0\.12/i),ZP03:match(/add feedback|send feedback/i)}};
+           const {all,head,ci}=await collectRepository(repo,token,10);
+           // Stable mappings, not fuzzy title matches. Never publish private PR titles, numbers, SHAs, URLs, or source.
+           const mappings={ZM01:[11],ZM02:[12],ZM03:[13],ZM04:[14,15],ZP01:[17],ZP02:[18],ZP03:[16],ZP08:[19]};
+           const stateByNumber=new Map();
+           for(const n of new Set(Object.values(mappings).flat())){
+            const pr=all.find(p=>p.number===n);let state=pullState(pr);
+            if(state==='merged-branch'&&pr.merge_commit_sha){
+             try{const cmp=await api('/repos/'+repo+'/compare/'+encodeURIComponent(pr.merge_commit_sha)+'...'+encodeURIComponent(head.sha)+'?per_page=1',token);
+              if(cmp.status==='ahead'||cmp.status==='identical')state='merged-main';
+             }catch(e){/* Branch integration is not proven; keep it in verification. */}
+            }
+            stateByNumber.set(n,state);
+           }
+           const items=Object.fromEntries(Object.entries(mappings).map(([id,nums])=>{
+            const states=nums.map(n=>stateByNumber.get(n));
+            const result=states.every(v=>v==='merged-main')?'merged-main':states.includes('open')?'open':states.includes('not-found')?'not-found':states.includes('closed')?'closed':'merged-branch';
+            return [id,result];
+           }));
+           return {status:'ok',open:all.filter(x=>x.state==='open').length,merged:all.filter(x=>x.merged_at).length,ci,items};
           }
           async function collectAwk(){
            // Public repository: prefer authenticated server-side requests.
