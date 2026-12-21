@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T10:00:13.616Z",
+  "checkedAt": "2026-12-21T10:00:26.828Z",
   "zen": {
     "status": "ok",
     "open": 5,
@@ -564,6 +564,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-21T10:00:13.616Z",
-  "awkLastSuccessfulAt": "2026-12-21T10:00:13.616Z"
+  "lastSuccessfulAt": "2026-12-21T10:00:26.828Z",
+  "awkLastSuccessfulAt": "2026-12-21T10:00:26.828Z"
 }
