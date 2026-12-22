@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-22T04:39:45.466Z",
+  "checkedAt": "2026-12-22T04:41:23.856Z",
   "zen": {
     "status": "ok",
-    "open": 6,
-    "merged": 15,
+    "open": 5,
+    "merged": 16,
     "ci": "success",
     "items": {
       "ZM01": "merged-main",
@@ -564,6 +564,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-22T04:39:45.466Z",
-  "awkLastSuccessfulAt": "2026-12-22T04:39:45.466Z"
+  "lastSuccessfulAt": "2026-12-22T04:41:23.856Z",
+  "awkLastSuccessfulAt": "2026-12-22T04:41:23.856Z"
 }
