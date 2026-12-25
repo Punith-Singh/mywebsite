@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T07:32:32.087Z",
+  "checkedAt": "2026-12-25T13:36:11.420Z",
   "zen": {
     "status": "ok",
-    "open": 6,
+    "open": 7,
     "merged": 16,
     "ci": "success",
     "items": {
@@ -564,6 +564,6 @@
       }
     ]
   },
-  "lastSuccessfulAt": "2026-12-25T07:32:32.087Z",
-  "awkLastSuccessfulAt": "2026-12-25T07:32:32.087Z"
+  "lastSuccessfulAt": "2026-12-25T13:36:11.420Z",
+  "awkLastSuccessfulAt": "2026-12-25T13:36:11.420Z"
 }
